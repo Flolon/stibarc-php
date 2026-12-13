@@ -15,29 +15,31 @@ class API
 	private $private;
 	public $oauthClientUrl;
 	private $thumbType;
+	private $protocol;
 
-	public function __construct($environment = false, $debug = true, $thumbType = 'pfp')
+	public function __construct($environment = false, $debug = true, $thumbType = 'png', $protocol = 'https://')
 	{
 		// debug vars
 		$this->debug = $debug;
 		$this->debug ? error_reporting(E_ALL) : "";
 		$this->thumbType = $thumbType;
+		$this->protocol = $protocol;
 
 		switch ($environment) {
 			default:
 			case "development":
 				$this->host = "https://api-dev.stibarc.com";
-				$this->cdn = "https://cdn-dev.stibarc.com";
+				$this->cdn = $this->protocol . "cdn-dev.stibarc.com";
 				$this->oauthClientUrl = "https://dev.stibarc.com/oauth/authorize/?client_id=16ff1471b084a90f692a4188758b7777&response_type=token&scope=all";
 				break;
 			case "staging":
 				$this->host = "https://api-staging.stibarc.com";
-				$this->cdn = "https://cdn-staging.stibarc.com";
+				$this->cdn = $this->protocol . "cdn-staging.stibarc.com";
 				$this->oauthClientUrl = "https://stibarc.com/oauth/authorize/?client_id=b5543b27a9fac3ad509d0168cee7d8cf&response_type=token&scope=all";
 				break;
 			case "production":
 				$this->host = "https://api.stibarc.com";
-				$this->cdn = "https://cdn.stibarc.com";
+				$this->cdn = $this->protocol . "cdn.stibarc.com";
 				$this->oauthClientUrl = "https://stibarc.com/oauth/authorize/?client_id=b5543b27a9fac3ad509d0168cee7d8cf&response_type=token&scope=all";
 				break;
 		}
@@ -56,7 +58,7 @@ class API
 
 	public function defaultBannerUrl()
 	{
-		return $this->cdn . '/banner/default.png.thumb.webp';
+		return $this->cdn . '/banner/default.png.thumb.' . $this->thumbType;
 	}
 
 	public function apiHost()
@@ -79,13 +81,13 @@ class API
 		$this->private = null;
 	}
 
-	public function setSess($session)
+	public function setSess($session = null)
 	{
 		$this->session = $session;
 		$_SESSION["sess"] = $this->session;
 	}
 
-	public function request($url, $type = "GET", $post_data = [], $file = [], $headers = [])
+	public function request($url = null, $type = "GET", $post_data = [], $file = [], $headers = [])
 	{
 		// initialize curl
 		$ch = curl_init();
@@ -181,7 +183,7 @@ class API
 		return $responseJSON ?? false;
 	}
 
-	public function getPost($postId)
+	public function getPost($postId = null)
 	{
 		$body = [
 			"id" => $postId
@@ -217,7 +219,7 @@ class API
 		return $responseJSON ?? false;
 	}
 
-	public function search($query)
+	public function search($query = null)
 	{
 		$body = [
 			"query" => $query
@@ -233,7 +235,7 @@ class API
 		return $responseJSON ?? false;
 	}
 
-	public function login($username, $password)
+	public function login($username = null, $password = null)
 	{
 		$body = [
 			'username' => $username,
@@ -262,7 +264,8 @@ class API
 		if (!$errorText) {
 			$this->session = $responseJSON->session;
 			$this->username = $responseJSON->username;
-			$this->pfp = $responseJSON->pfp;
+			$pfpUrl = $responseJSON->user->fullPfp;
+			$this->pfp = $pfpUrl . '.thumb.' . $this->thumbType;
 			$this->banner = $responseJSON->banner;
 			$this->private = $responseJSON->private;
 			$_SESSION["sess"] = $this->session;
@@ -325,9 +328,9 @@ class API
 		}
 		if (!$errorText) {
 			$this->username = $responseJSON->user->username;
-			$pfpUrl = $responseJSON->user->pfp;;
-			//$pfp = $pfpUrl . '.thumb.' . $this->thumbType;
-			$this->pfp = preg_replace('/\.[^.]+$/', '.', $pfpUrl) . $this->thumbType;
+			$pfpUrl = $responseJSON->user->fullPfp;
+			$this->pfp = $pfpUrl . '.thumb.' . $this->thumbType;
+			echo $this->pfp;
 			$this->banner = $responseJSON->user->banner;
 			$this->private = $responseJSON->user->private;
 			$_SESSION["sess"] = $this->session;
@@ -344,7 +347,7 @@ class API
 		}
 	}
 
-	public function vote($postId, $target, $vote, $commentId = false)
+	public function vote($postId = null, $target = null, $vote = null, $commentId = false)
 	{
 
 		$body = [
@@ -368,7 +371,7 @@ class API
 		return $responseJSON ?? false;
 	}
 
-	public function followUser($username)
+	public function followUser($username = null)
 	{
 
 		$body = [
@@ -387,7 +390,7 @@ class API
 		return $responseJSON ?? false;
 	}
 
-	public function postComment($postId, $content = "", $attachments = false)
+	public function postComment($postId = null, $content = "", $attachments = false)
 	{
 
 		$body = [
@@ -440,8 +443,8 @@ class API
 	}
 
 	public function edit(
-		$postId,
-		$target,
+		$postId = null,
+		$target = null,
 		$title = false,
 		$commentId = false,
 		$content = "",
@@ -480,7 +483,7 @@ class API
 		return $responseJSON ?? false;
 	}
 
-	public function uploadFile($file, $usage)
+	public function uploadFile($file = null, $usage = null)
 	{
 
 		$headers = [

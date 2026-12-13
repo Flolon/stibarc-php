@@ -6,10 +6,12 @@ class UserBlock
 {
 
 	private $userData;
+	private $thumbType;
 
-	public function __construct($userData)
+	public function __construct($userData = null, $thumbType = 'png')
 	{
 		$this->userData = $userData;
+		$this->thumbType = $thumbType;
 	}
 
 	public function user()
@@ -32,12 +34,13 @@ class UserBlock
 		if (!empty($_SESSION["sess"]) && in_array($_SESSION["username"], $followerUsernames))
 			$followBtnText = "Unfollow";
 		$defaultBannerFilename = parse_url($api->defaultBannerUrl(), PHP_URL_PATH);
-		$bannerFilename = parse_url($user->banner, PHP_URL_PATH);
+		$bannerFilename = parse_url($user->fullBanner . '.thumb.' . $this->thumbType, PHP_URL_PATH);
+		$banner = $user->fullBanner . '.thumb.' . $this->thumbType;
 
 		$userHTML = '
 		<div class="userBlock">'
 			. (($user->banner && $bannerFilename !== $defaultBannerFilename) ? '<a class="bannerLink" href="' . $user->fullBanner . '" target="_blank" title="User banner image">
-			<img class="banner" width="100%" height="175px" src="' . $user->banner . '"></a>' : '')
+			<img class="banner" width="100%" height="175px" src="' . $banner . '"></a>' : '')
 			. '<div class="userLink" title="' . htmlspecialchars($username) . '">
 				<a href="' . $user->fullPfp . '" target="_blank"><img class="pfp" width="50px" height="50px" src="' . $user->fullPfp . '"></a>
 				<span class="username">' . htmlspecialchars($username) . '</span>

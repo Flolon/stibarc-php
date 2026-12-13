@@ -20,9 +20,7 @@ class Post
 	{
 
 		$poster = $this->post->poster;
-		//$pfp = $this->post->poster->fullPfp . '.thumb.' . $this->thumbType;
-		$pfpUrl = $this->post->poster->pfp;
-		$pfp = preg_replace('/\.[^.]+$/', '.', $pfpUrl) . $this->thumbType;
+		$pfp = $this->post->poster->fullPfp . '.thumb.' . $this->thumbType;
 		$date = strtotime($this->post->date);
 
 		$postHTML = '
@@ -31,7 +29,7 @@ class Post
 			<div>
 				<a class="userLink" href="user.php?username=' . htmlspecialchars($poster->username) . '" 
 				title="' . htmlspecialchars($poster->username) . '">
-					<img class="pfp" width="30px" height="30px" src="' . $poster->pfp . '">
+					<img class="pfp" width="30px" height="30px" src="' . $pfp . '">
 					<span class="username">' . htmlspecialchars($poster->username) . '</span>
 					' . ($poster->verified ? '<span class="verified" title="Verified user">
 					<img class="icon" src="./img/icon/verified.png" height="14px" alt="Verified"></span>' : '') . '

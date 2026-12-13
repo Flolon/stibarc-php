@@ -22,16 +22,14 @@ class Comment
 	{
 		$poster = $this->comment->poster;
 		$date = strtotime($this->comment->date);
-		$pfpUrl = $this->comment->poster->pfp;
-		//$pfp = $pfpUrl . '.thumb.' . $this->thumbType;
-		$pfp = preg_replace('/\.[^.]+$/', '.', $pfpUrl) . $this->thumbType;
+		$pfp = $poster->fullPfp . '.thumb.' . $this->thumbType;
 
 		$commentHTML = '
 		<div class="commentBlock" id="comment-' . $this->comment->id . '">
 			<div>
 				<a class="userLink" href="user.php?username=' . htmlspecialchars($poster->username) . '" 
 				title="' . htmlspecialchars($poster->username) . '">
-					<img class="pfp" width="30px" src="' . $poster->pfp . '">
+					<img class="pfp" width="30px" src="' . $pfp . '">
 					<span class="username">' . htmlspecialchars($poster->username) . '</span>
 					' . ($poster->verified ? '<span class="verified" title="Verified user">
 					<img class="icon" src="./img/icon/verified.png" height="14px" alt="Verified"></span>' : '') . '

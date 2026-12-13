@@ -22,9 +22,7 @@ class PostBlock
 	{
 
 		$poster = $this->post->poster;
-		//$pfp = $this->post->poster->fullPfp . '.thumb.' . $this->thumbType;
-		$pfpUrl = $this->post->poster->pfp;
-		$pfp = preg_replace('/\.[^.]+$/', '.', $pfpUrl) . $this->thumbType;
+		$pfp = $poster->fullPfp . '.thumb.' . $this->thumbType;
 		$date = strtotime($this->post->date);
 		$title = $this->post->title;
 		$contentPreview = $this->post->content;

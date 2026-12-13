@@ -32,10 +32,10 @@ if ($search_query) {
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-	<title><?= ($search_query) ? htmlspecialchars($search_query) . ' ' : '' ?>Search | STiBaRC</title>
+	<title><?= ($search_query) ? htmlspecialchars($search_query) . ' | ' : '' ?>Search | STiBaRC</title>
 	<link rel="icon" type="image/png" href="/img/icon.png">
 	<!-- Open Graph -->
-	<meta property="og:title" content="<?= ($search_query) ? htmlspecialchars($search_query) . ' ' : '' ?>Search | STiBaRC" />
+	<meta property="og:title" content="<?= ($search_query) ? htmlspecialchars($search_query) . ' | ' : '' ?>Search | STiBaRC" />
 	<meta property="og:description" content="STiBaRC PHP Client" />
 	<meta property="og:type" content="website" />
 	<meta property="og:url" content="<?= htmlspecialchars($url, ENT_QUOTES, 'UTF-8') ?>" />
